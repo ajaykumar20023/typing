@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Typing Test - Start</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #97882f;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .form-box {
+        background: #161941;
+        padding: 30px;
+        border-radius: 10px;
+        width: 300px;
+        text-align: center;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: none;
+    }
+
+    button {
+        padding: 10px;
+        width: 100%;
+        background: #f59e0b;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Start Typing Test</h2>
+
+    <input type="text" id="name" placeholder="Enter Name" required>
+    <input type="email" id="email" placeholder="Enter Email" required>
+
+    <button onclick="startExam()">Start Exam</button>
+</div>
+
+<script>
+function startExam() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    if (!name || !email) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    // Save data in localStorage
+    localStorage.setItem("userName", name);
+    localStorage.setItem("userEmail", email);
+
+    // Redirect to exam page
+    window.location.href = "task2.html";
+}
+</script>
+
+</body>
+</html>
